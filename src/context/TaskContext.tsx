@@ -1,12 +1,18 @@
 import {
   createContext,
   useContext,
-   type ReactNode,
+} from "react";
+
+import type {
+  ReactNode,
 } from "react";
 
 import useLocalStorage from "../hooks/useLocalStorage";
 
-import type { Task } from "../types/task";
+import type {
+  Task,
+  TaskStatus,
+} from "../types/task";
 
 interface TaskContextType {
   tasks: Task[];
@@ -25,20 +31,21 @@ interface TaskContextType {
 
   moveTask: (
     taskId: string,
-    status: Task["status"]
+    status: TaskStatus
   ) => void;
 }
 
 const TaskContext =
-  createContext<TaskContextType | null>(
-    null
-  );
+  createContext<
+    TaskContextType | undefined
 
-export const TaskProvider = ({
+  >(undefined);
+
+export function TaskProvider({
   children,
 }: {
   children: ReactNode;
-}) => {
+}) {
   const [tasks, setTasks] =
     useLocalStorage<Task[]>(
       "kanban_tasks",
@@ -59,7 +66,8 @@ export const TaskProvider = ({
   ) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.id === updatedTask.id
+        task.id ===
+          updatedTask.id
           ? updatedTask
           : task
       )
@@ -71,22 +79,23 @@ export const TaskProvider = ({
   ) => {
     setTasks((prev) =>
       prev.filter(
-        (task) => task.id !== id
+        (task) =>
+          task.id !== id
       )
     );
   };
 
   const moveTask = (
     taskId: string,
-    status: Task["status"]
+    status: TaskStatus
   ) => {
     setTasks((prev) =>
       prev.map((task) =>
         task.id === taskId
           ? {
-              ...task,
-              status,
-            }
+            ...task,
+            status,
+          }
           : task
       )
     );
@@ -105,9 +114,9 @@ export const TaskProvider = ({
       {children}
     </TaskContext.Provider>
   );
-};
+}
 
-export const useTasks = () => {
+export function useTasks() {
   const context =
     useContext(TaskContext);
 
@@ -118,4 +127,4 @@ export const useTasks = () => {
   }
 
   return context;
-};
+}

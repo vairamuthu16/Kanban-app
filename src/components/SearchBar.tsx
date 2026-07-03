@@ -1,26 +1,21 @@
-interface Props {
+interface SearchBarProps {
   value: string;
-
-  onChange: (
-    value: string
-  ) => void;
+  onChange: (value: string) => void;
 }
 
 export default function SearchBar({
   value,
   onChange,
-}: Props) {
+}: SearchBarProps) {
   return (
     <input
       type="text"
       placeholder="Search tasks..."
       value={value}
       onChange={(e) =>
-        onChange(
-          e.target.value
-        )
+        onChange(e.target.value)
       }
-      className="w-full border rounded-lg p-3 mb-4"
+      className="flex-1 border rounded-lg p-3 bg-white"
     />
   );
 }

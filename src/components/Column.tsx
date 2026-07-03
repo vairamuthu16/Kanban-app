@@ -8,33 +8,54 @@ import type { Column as ColumnType } from "../data/column";
 interface ColumnProps {
   column: ColumnType;
   tasks: Task[];
-  onOpenTask: (task: Task) => void;
+  onOpenTask: (
+    task: Task
+  ) => void;
+  onDeleteTask: (
+    id: string
+  ) => void;
 }
 
 export default function Column({
   column,
   tasks,
   onOpenTask,
+  onDeleteTask,
 }: ColumnProps) {
-  const { setNodeRef, isOver } =
-    useDroppable({
-      id: column.id,
-    });
+  const {
+    setNodeRef,
+    isOver,
+  } = useDroppable({
+    id: column.id,
+  });
+
+  const borderColors = {
+    todo: "border-red-500",
+    progress:
+      "border-yellow-500",
+    done: "border-green-500",
+  };
 
   return (
     <div
       ref={setNodeRef}
-      className={`         rounded-lg
+      className={`         rounded-xl
         p-4
         min-h-[500px]
-        transition-colors
+        bg-slate-100
+        border-t-4
+        ${borderColors[
+        column.id
+        ]
+        }
         ${isOver
           ? "bg-blue-100"
-          : "bg-slate-200"
+          : ""
         }
       `}
     > <div className="flex justify-between items-center mb-4"> <h2 className="font-bold text-xl">
       {column.title} </h2>
+
 
         <span className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
           {tasks.length}
@@ -42,8 +63,15 @@ export default function Column({
       </div>
 
       {tasks.length === 0 && (
-        <div className="flex justify-center items-center h-32 text-gray-500 text-sm">
-          No tasks here
+        <div className="text-center py-10">
+          <p className="text-5xl">
+            📋
+          </p>
+
+          <p className="text-gray-500 mt-2">
+            No tasks in this
+            column
+          </p>
         </div>
       )}
 
@@ -51,7 +79,12 @@ export default function Column({
         <TaskCard
           key={task.id}
           task={task}
-          onOpen={onOpenTask}
+          onOpen={
+            onOpenTask
+          }
+          onDelete={
+            onDeleteTask
+          }
         />
       ))}
     </div>

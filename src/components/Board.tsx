@@ -6,6 +6,7 @@ import {
 } from "@dnd-kit/core";
 
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 import Column from "./Column";
 
@@ -19,23 +20,22 @@ import type {
 } from "../types/task";
 
 interface BoardProps {
+  search: string;
+  priority: string;
   openModal: (
     task: Task
   ) => void;
-
-  search: string;
-
-  priority: string;
 }
 
 export default function Board({
-  openModal,
   search,
   priority,
+  openModal,
 }: BoardProps) {
   const {
     tasks,
     moveTask,
+    deleteTask,
   } = useTasks();
 
   const [activeTask,
@@ -47,20 +47,17 @@ export default function Board({
   const handleDragStart = (
     event: DragStartEvent
   ) => {
-    const draggedTask =
+    const task =
       tasks.find(
-        (task) =>
-          task.id ===
+        (t) =>
+          t.id ===
           String(
             event.active.id
           )
-      );
+      ) || null;
 
-    if (draggedTask) {
-      setActiveTask(
-        draggedTask
-      );
-    }
+
+    setActiveTask(task);
 
 
   };
@@ -85,6 +82,18 @@ export default function Board({
     );
 
     setActiveTask(null);
+
+
+  };
+
+  const handleDeleteTask = (
+    id: string
+  ) => {
+    deleteTask(id);
+
+    toast.success(
+      "Task deleted"
+    );
 
 
   };
@@ -142,14 +151,17 @@ export default function Board({
               onOpenTask={
                 openModal
               }
+              onDeleteTask={
+                handleDeleteTask
+              }
             />
           )
         )} </div>
 
 
       <DragOverlay>
-        {activeTask ? (
-          <div className="bg-white p-4 rounded-lg shadow-xl w-64">
+        {activeTask && (
+          <div className="bg-white rounded-xl p-4 shadow-xl w-64">
             <h3 className="font-semibold">
               {
                 activeTask.title
@@ -162,7 +174,7 @@ export default function Board({
               }
             </p>
           </div>
-        ) : null}
+        )}
       </DragOverlay>
     </DndContext>
 

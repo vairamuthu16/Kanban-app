@@ -5,11 +5,13 @@ import type { Task } from "../types/task";
 interface TaskCardProps {
     task: Task;
     onOpen: (task: Task) => void;
+    onDelete: (id: string) => void;
 }
 
 export default function TaskCard({
     task,
     onOpen,
+    onDelete,
 }: TaskCardProps) {
     const {
         attributes,
@@ -29,7 +31,8 @@ export default function TaskCard({
 
     const priorityColors = {
         Low: "bg-green-100 text-green-700",
-        Medium: "bg-yellow-100 text-yellow-700",
+        Medium:
+            "bg-yellow-100 text-yellow-700",
         High: "bg-red-100 text-red-700",
     };
 
@@ -37,45 +40,89 @@ export default function TaskCard({
         <div
             ref={setNodeRef}
             style={style}
-            {...listeners}
-            {...attributes}
-            onClick={() => onOpen(task)}
             className={`         bg-white
-        rounded-lg
+        rounded-xl
         p-4
         shadow
+        border
         mb-3
-        cursor-grab
         hover:shadow-lg
         transition-all
-        text-left
-        w-full
-        ${isDragging ? "opacity-50" : ""}
+        ${isDragging
+                    ? "opacity-50"
+                    : ""
+                }
       `}
-        > <div className="flex justify-between items-start"> <h3 className="font-semibold text-lg">
-            {task.title} </h3>
-
-                ```
-                <span
-                    className={`px-2 py-1 rounded text-xs font-medium ${priorityColors[task.priority]
-                        }`}
+        > <div className="flex justify-between items-start mb-2">
+                <h3
+                    className="font-semibold cursor-pointer"
+                    onClick={() =>
+                        onOpen(task)
+                    }
                 >
-                    {task.priority}
-                </span>
+                    {task.title} </h3>
+
+
+                <div
+                    {...listeners}
+                    {...attributes}
+                    className="cursor-grab text-gray-500 font-bold px-2"
+                >
+                    ⋮⋮
+                </div>
             </div>
 
-            <p className="text-gray-600 text-sm mt-2">
+            <span
+                className={`px-2 py-1 rounded text-xs font-medium ${priorityColors[task.priority]}`}
+            >
+                {task.priority}
+            </span>
+
+            <p className="text-sm text-gray-600 mt-3">
                 {task.description}
             </p>
 
             {task.dueDate && (
-                <div className="mt-3 text-xs text-gray-500">
+                <p className="text-xs text-gray-500 mt-3">
                     Due:{" "}
                     {new Date(
                         task.dueDate
                     ).toLocaleDateString()}
-                </div>
+                </p>
             )}
+
+            <div className="flex gap-2 mt-4">
+                <button
+                    type="button"
+                    onClick={() =>
+                        onOpen(task)
+                    }
+                    className="bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                >
+                    Edit
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => {
+                        const confirmed =
+                            window.confirm(
+                                "Delete this task?"
+                            );
+
+                        if (
+                            confirmed
+                        ) {
+                            onDelete(
+                                task.id
+                            );
+                        }
+                    }}
+                    className="bg-red-600 text-white px-3 py-1 rounded text-sm"
+                >
+                    Delete
+                </button>
+            </div>
         </div>
 
 

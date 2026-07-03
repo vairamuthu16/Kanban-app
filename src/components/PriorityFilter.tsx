@@ -1,10 +1,5 @@
-// import type {
-//   Priority,
-// } from "../types/task";
-
 interface Props {
   value: string;
-
   onChange: (
     value: string
   ) => void;
@@ -23,10 +18,9 @@ export default function PriorityFilter({
         )
       }
       className="border rounded-lg p-3"
-    >
-      <option value="">
-        All Priorities
-      </option>
+    > <option value="">
+        All Priorities </option>
+
 
       <option value="Low">
         Low
@@ -40,5 +34,7 @@ export default function PriorityFilter({
         High
       </option>
     </select>
+
+
   );
 }

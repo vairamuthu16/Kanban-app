@@ -4,8 +4,8 @@ import toast from "react-hot-toast";
 import { useTasks } from "../context/TaskContext";
 
 import type {
-    Task,
     Priority,
+    Task,
     TaskStatus,
 } from "../types/task";
 
@@ -27,9 +27,20 @@ export default function TaskModal({
         setEditedTask] =
         useState<Task>(task);
 
-    const saveChanges = () => {
-        updateTask(editedTask);
+    const handleSave = () => {
+        if (
+            !editedTask.title.trim()
+        ) {
+            toast.error(
+                "Title is required"
+            );
+            return;
+        }
 
+
+        updateTask(
+            editedTask
+        );
 
         toast.success(
             "Task updated"
@@ -40,9 +51,18 @@ export default function TaskModal({
 
     };
 
-    const removeTask = () => {
-        deleteTask(task.id);
+    const handleDelete = () => {
+        const confirmed =
+            window.confirm(
+                "Delete this task?"
+            );
 
+
+        if (!confirmed) {
+            return;
+        }
+
+        deleteTask(task.id);
 
         toast.success(
             "Task deleted"
@@ -53,10 +73,10 @@ export default function TaskModal({
 
     };
 
-    return (<div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50"> <div className="bg-white rounded-lg w-[550px] p-6"> <h2 className="text-2xl font-bold mb-4">
-        Task Details </h2>
+    return (<div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"> <div className="bg-white rounded-xl p-6 w-full max-w-xl"> <h2 className="text-2xl font-bold mb-4">
+        Edit Task </h2>
 
-        ```
+
         <input
             value={editedTask.title}
             onChange={(e) =>
@@ -66,7 +86,7 @@ export default function TaskModal({
                         e.target.value,
                 })
             }
-            className="border rounded p-2 w-full mb-3"
+            className="w-full border rounded p-2 mb-3"
         />
 
         <textarea
@@ -81,7 +101,7 @@ export default function TaskModal({
                         e.target.value,
                 })
             }
-            className="border rounded p-2 w-full mb-3"
+            className="w-full border rounded p-2 mb-3"
         />
 
         <select
@@ -96,7 +116,7 @@ export default function TaskModal({
                             .value as Priority,
                 })
             }
-            className="border rounded p-2 w-full mb-3"
+            className="w-full border rounded p-2 mb-3"
         >
             <option value="Low">
                 Low
@@ -114,7 +134,8 @@ export default function TaskModal({
         <input
             type="date"
             value={
-                editedTask.dueDate || ""
+                editedTask.dueDate ||
+                ""
             }
             onChange={(e) =>
                 setEditedTask({
@@ -123,7 +144,7 @@ export default function TaskModal({
                         e.target.value,
                 })
             }
-            className="border rounded p-2 w-full mb-3"
+            className="w-full border rounded p-2 mb-3"
         />
 
         <select
@@ -138,7 +159,7 @@ export default function TaskModal({
                             .value as TaskStatus,
                 })
             }
-            className="border rounded p-2 w-full mb-5"
+            className="w-full border rounded p-2 mb-5"
         >
             <option value="todo">
                 To Do
@@ -155,7 +176,9 @@ export default function TaskModal({
 
         <div className="flex justify-between">
             <button
-                onClick={removeTask}
+                onClick={
+                    handleDelete
+                }
                 className="bg-red-600 text-white px-4 py-2 rounded"
             >
                 Delete
@@ -170,7 +193,9 @@ export default function TaskModal({
                 </button>
 
                 <button
-                    onClick={saveChanges}
+                    onClick={
+                        handleSave
+                    }
                     className="bg-green-600 text-white px-4 py-2 rounded"
                 >
                     Save
@@ -179,7 +204,5 @@ export default function TaskModal({
         </div>
     </div>
     </div>
-
-
     );
 }

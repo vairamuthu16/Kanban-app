@@ -1,25 +1,25 @@
 export type TaskStatus =
-  | "todo"
-  | "progress"
-  | "done";
+| "todo"
+| "progress"
+| "done";
 
 export type Priority =
-  | "Low"
-  | "Medium"
-  | "High";
+| "Low"
+| "Medium"
+| "High";
 
 export interface Task {
-  id: string;
+id: string;
 
-  title: string;
+title: string;
 
-  description: string;
+description: string;
 
-  status: TaskStatus;
+status: TaskStatus;
 
-  priority: Priority;
+priority: Priority;
 
-  createdAt: string;
+createdAt: string;
 
-  dueDate?: string;
+dueDate?: string;
 }
